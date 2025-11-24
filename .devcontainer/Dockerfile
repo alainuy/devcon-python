@@ -1,5 +1,5 @@
 # get the base image from docker hub
-FROM python:3.11-bookworm
+FROM python:3.11.14-slim-bookworm
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
@@ -11,7 +11,6 @@ RUN apt-get update && apt-get install -y curl \
     && curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
-RUN node --version && npm --version 
 
 # Create non-root user and set up environment
 RUN useradd -m -s /bin/bash devcon && \
@@ -27,6 +26,9 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # upgrade pip
 RUN pip install --no-cache-dir --upgrade pip
-
 # Copy the rest of the application
 COPY . .
+
+RUN node --version && npm --version && \
+    python --version && pip --version && \
+    uv --version

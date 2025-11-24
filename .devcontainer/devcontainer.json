@@ -1,5 +1,6 @@
 {
     "name": "PythonNode DevContainer",
+    "runArgs": ["--name=devcontainer"],
     "build": {
         "dockerfile": "Dockerfile",
         "context": ".."
