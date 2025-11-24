@@ -30,5 +30,4 @@ RUN pip install --no-cache-dir --upgrade pip
 COPY . .
 
 RUN node --version && npm --version && \
-    python --version && pip --version && \
-    uv --version
+    python --version && pip --version
