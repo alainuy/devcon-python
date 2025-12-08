@@ -1,11 +1,7 @@
 {
     "name": "PythonNode DevContainer",
     "runArgs": ["--name=uac-py311"],
-    // "image": "ghcr.io/alainuy/uac-py311:latest",
-    "build": {
-        "dockerfile": "Dockerfile",
-        "context": ".."
-    },
+    "image": "ghcr.io/alainuy/uac-py311:latest",
     "workspaceFolder": "/workspace",
     "remoteUser": "devcon",
     "customizations": {
