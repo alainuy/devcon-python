@@ -1,5 +1,6 @@
 # get the base image from docker hub
 FROM python:3.11.14-slim-bookworm
+# FROM python:3.12.12-bookworm
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
@@ -7,7 +8,7 @@ ENV PYTHONUNBUFFERED=1 \
     DEBIAN_FRONTEND=noninteractive 
 
 # Install Node.js 24.x (LTS version)
-RUN apt-get update && apt-get install -y curl \
+RUN apt-get update && apt-get install -y procps curl \
     && curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
