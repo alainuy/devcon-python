@@ -1,6 +1,6 @@
 # get the base image from docker hub
-FROM python:3.11.14-slim-bookworm
-# FROM python:3.12.12-bookworm
+#FROM python:3.11.14-slim-bookworm
+FROM python:3.12.12-bookworm
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
@@ -28,7 +28,7 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 # upgrade pip
 RUN pip install --no-cache-dir --upgrade pip
 # Copy the rest of the application
-COPY . .
+# COPY . .
 
 RUN node --version && npm --version && \
     python --version && pip --version
